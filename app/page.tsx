@@ -6,7 +6,7 @@ export default function Home() {
     <div>
       <h1>Kabai portfolio</h1>
       <Button>click me </Button>
-      <h2>Hello there</h2>
+      
     </div>
   );
 }
