@@ -196,7 +196,7 @@ function OpenBook({
             className="relative group overflow-hidden transition-all duration-200 disabled:cursor-default"
             aria-label="Previous page"
           >
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/[0.03] transition-colors duration-200 z-10 pointer-events-none" />
+            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/3 transition-colors duration-200 z-10 pointer-events-none" />
             {/* Prev arrow hint */}
             {pageIndex > 0 && (
               <div className="absolute left-4 top-1/2 -translate-y-1/2 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -234,7 +234,7 @@ function OpenBook({
             className="relative group overflow-hidden transition-all duration-200 disabled:cursor-default"
             aria-label="Next page"
           >
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/[0.03] transition-colors duration-200 z-10 pointer-events-none" />
+            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/3 transition-colors duration-200 z-10 pointer-events-none" />
             {/* Next arrow hint */}
             {pageIndex < totalSpreads - 1 && (
               <div className="absolute right-4 top-1/2 -translate-y-1/2 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
