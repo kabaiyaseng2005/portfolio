@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Butterfly · in flight</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#26201a; --sky-1:#fbf7ef; --sky-2:#eef3ec; --sky-3:#e3ecf2;
+    --accent:#d9a417; --line:#2620201a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Fraunces",Georgia,serif;color:var(--ink);
+    background:
+      radial-gradient(120% 90% at 18% 8%, var(--sky-1) 0%, transparent 60%),
+      radial-gradient(120% 120% at 90% 100%, var(--sky-3) 0%, transparent 55%),
+      var(--sky-2);
+    min-height:100%;display:flex;flex-direction:column;
+    overflow-x:hidden;
+  }
+  /* faint grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  header{
+    padding:clamp(1.4rem,4vw,2.6rem) clamp(1.4rem,5vw,3.5rem) .4rem;
+    display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;
+  }
+  .mark{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
+    font-family:"Spline Sans Mono",monospace;color:#7a6e5f}
+  h1{font-weight:300;font-size:clamp(2.6rem,8vw,5.4rem);line-height:.92;
+    font-optical-sizing:auto;letter-spacing:-.01em;margin-top:.1em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{max-width:30ch;font-size:1rem;line-height:1.5;color:#5e564b;
+    border-left:2px solid var(--accent);padding-left:.9rem;margin-top:.2rem}
+  main{flex:1;display:flex;align-items:stretch;justify-content:center;
+    padding:clamp(.6rem,2vw,1.4rem) clamp(1rem,5vw,3.5rem) 0}
+  .stage{position:relative;width:100%;max-width:1100px;border-radius:18px;overflow:hidden;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,#ffffffcc,#ffffff66);
+    box-shadow:0 30px 60px -30px #2620203a, inset 0 1px 0 #fff;}
+  model-viewer{width:100%;height:min(68vh,640px);--poster-color:transparent;
+    background:transparent}
+  .corner{position:absolute;top:12px;left:14px;font-family:"Spline Sans Mono",monospace;
+    font-size:.7rem;letter-spacing:.18em;color:#9a8f7e;text-transform:uppercase}
+  .panel{
+    position:absolute;left:14px;bottom:14px;right:14px;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+    padding:.7rem .95rem;border-radius:12px;
+    background:#fffffff2;border:1px solid var(--line);
+    backdrop-filter:blur(6px);box-shadow:0 10px 30px -18px #26202055}
+  button{font:500 .8rem/"1" "Spline Sans Mono",monospace;letter-spacing:.06em;
+    border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;
+    padding:.55rem .9rem;border-radius:8px;transition:.2s}
+  button:hover{background:var(--accent);border-color:var(--accent);color:#1c1710}
+  .slider{display:flex;align-items:center;gap:.6rem;flex:1;min-width:180px;
+    font-family:"Spline Sans Mono",monospace;font-size:.72rem;color:#6b6052;letter-spacing:.08em}
+  input[type=range]{flex:1;accent-color:var(--accent);height:3px}
+  .val{min-width:3.2em;text-align:right;color:var(--ink);font-weight:500}
+  footer{padding:1rem clamp(1.4rem,5vw,3.5rem) 1.8rem;font-family:"Spline Sans Mono",monospace;
+    font-size:.7rem;letter-spacing:.14em;color:#9a8f7e;text-transform:uppercase}
+  footer b{color:#6b6052;font-weight:500}
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="mark">glTF · animation “Fly”</div>
+      <h1>The butterfly,<br><em>in flight</em></h1>
+    </div>
+    <p class="lede">Wings hinged at the body, flapping −18°→ 58°, with a gentle bob synced to the downstroke. Drag to orbit.</p>
+  </header>
+
+  <main>
+    <div class="stage">
+      <span class="corner">live render</span>
+      <model-viewer
+        id="mv"
+        src="butterfly_animated.glb"
+        alt="A yellow butterfly flapping its wings"
+        autoplay
+        animation-name="Fly"
+        camera-controls
+        touch-action="pan-y"
+        interaction-prompt="none"
+        shadow-intensity="1"
+        shadow-softness="0.9"
+        exposure="1.05"
+        environment-image="neutral"
+        camera-orbit="25deg 75deg 1.6m"
+        field-of-view="32deg">
+      </model-viewer>
+
+      <div class="panel">
+        <button id="toggle">❚❚ Pause</button>
+        <div class="slider">
+          <span>FLAP&nbsp;SPEED</span>
+          <input id="speed" type="range" min="0.1" max="3" step="0.1" value="1">
+          <span class="val" id="speedVal">1.0×</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>butterfly_animated.glb · <b>self-contained</b> · texture + mesh + animation embedded · loops seamlessly</footer>
+
+<script>
+  const mv = document.getElementById('mv');
+  const toggle = document.getElementById('toggle');
+  const speed = document.getElementById('speed');
+  const speedVal = document.getElementById('speedVal');
+  let playing = true;
+
+  toggle.addEventListener('click', () => {
+    if (playing){ mv.pause(); toggle.textContent = '▶  Play'; }
+    else { mv.play({repetitions: Infinity}); toggle.textContent = '❚❚ Pause'; }
+    playing = !playing;
+  });
+
+  speed.addEventListener('input', () => {
+    const r = parseFloat(speed.value);
+    mv.timeScale = r;                 // model-viewer playback rate
+    speedVal.textContent = r.toFixed(1) + '×';
+  });
+
+  mv.addEventListener('load', () => {
+    mv.timeScale = parseFloat(speed.value);
+    mv.play({repetitions: Infinity});
+  });
+</script>
+</body>
+</html>
